@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ayush</title>
-<meta name="description" content="Ayush — full-stack developer building web, mobile and desktop apps, AI agents and data pipelines.">
+<meta name="description" content="Ayush builds things. Mostly software, mostly open source.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Ayush — Full-stack developer · AI agents">
-<meta property="og:description" content="Experience, projects, research and recognition.">
+<meta property="og:title" content="Ayush · software, systems, open source">
+<meta property="og:description" content="i make software. it works.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ayush-e4.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,12 +65,19 @@
     letter-spacing: -0.035em;
     line-height: 1;
   }
-  .role { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .role { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .intro { margin: 6px 0 0; font-size: 19px; line-height: 1.55; max-width: 34em; text-wrap: pretty; }
   .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 6px; font-size: 15px; }
 
+  /* Three numbers under the intro: the figure, then a dry caption. */
+  .proof { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+  .proof li { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .proof b { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .proof span { font-size: 13.5px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+
   section { display: flex; flex-direction: column; gap: 4px; }
-  h2 { margin: 0 0 12px; font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  h2 { margin: 0 0 12px; font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--muted); }
+  .lede { margin: -4px 0 14px; color: var(--muted); max-width: 36em; text-wrap: pretty; }
 
   .work { list-style: none; margin: 0; padding: 0; }
   .work li {
@@ -88,13 +95,16 @@
   .desc { grid-column: 1 / -1; margin: 0; color: var(--fg); max-width: 36em; text-wrap: pretty; min-width: 0; }
   .stack { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .stack span { font-family: var(--mono); font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--tag); color: var(--muted); }
-  code { font-family: var(--mono); font-size: 13.5px; background: var(--tag); padding: 1px 6px; border-radius: 4px; }
+  code { font-family: var(--mono); font-size: 13.5px; background: var(--tag); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 
   footer { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
   @media (max-width: 480px) {
     main { padding-block: 56px 48px; gap: 56px; }
     .intro { font-size: 17px; }
+    .proof { grid-template-columns: 1fr; gap: 14px; }
+    .proof li { flex-direction: row; align-items: baseline; gap: 10px; }
+    .proof b { font-size: 20px; flex: none; }
     .work li { grid-template-columns: 1fr; }
     .meta { white-space: normal; }
   }
@@ -105,105 +115,143 @@
 <main>
   <header>
     <h1>Ayush</h1>
-    <p class="role">Full-stack developer · AI agents</p>
-    <p class="intro">I build full-stack products and AI systems, from web, mobile and desktop apps to agents and data pipelines. Right now I'm working on one of India's first agentic payment systems.</p>
+    <p class="role">software · systems · open source</p>
+    <p class="intro">i make software. it works.</p>
+    <p class="intro">currently exploring system design, local-first software and ai: multi-agent systems, agentic payments, llm routing, evals, fine-tuning small models and mcp. most of it ships open source.</p>
+    <p class="intro">all of this is part-time. apparently i do research too.</p>
     <div class="links">
       <a href="https://github.com/Ayush-e4">GitHub ↗</a>
     </div>
+    <ul class="proof" aria-label="Highlights">
+      <li><b>200B</b><span>llm tokens burned in 2026.</span></li>
+      <li><b>4,236</b><span>contributions last year. i ship.</span></li>
+      <li><b>25→96%</b><span>a 1.7B model on text-to-SQL, doing a frontier model's job for $0.</span></li>
+      <li><b>1</b><span>paper at cats '26. the only one from india. no big deal.</span></li>
+    </ul>
   </header>
 
-  <section aria-labelledby="exp-h">
-    <h2 id="exp-h">Experience</h2>
+  <section aria-labelledby="agents-h">
+    <h2 id="agents-h">// agents</h2>
+    <p class="lede">everyone's demoing agents that chat. mine pay, with limits, receipts and an undo button, because unlike most of those demos, i actually thought about it.</p>
     <ul class="work">
       <li>
-        <p class="name">Agentic payments, travel concierge</p>
-        <span class="meta">Current</span>
-        <p class="desc">Building one of India's first agentic payment systems, letting an AI travel concierge handle bookings and payments on a traveller's behalf.</p>
+        <p class="name">Shikigami</p>
+        <span class="meta">paypal sandbox</span>
+        <p class="desc">AI agents hiring other AI agents, and those hiring more. PayPal holds the money until the work checks out, then pays the whole chain in one go, with Face ID limits, an undo button and retries that can't double-charge. Everyone else is still demoing chatbots. I built the part that handles the money.</p>
+        <div class="stack"><span>PayPal Orders + Payouts</span><span>MCP</span><span>TypeScript</span></div>
       </li>
       <li>
-        <p class="name">Freelance engineer</p>
-        <span class="meta">Freelance</span>
-        <p class="desc">Designed and shipped software for clients end to end: full-stack web applications, mobile apps, desktop apps, websites, AI agents and data pipelines.</p>
-        <div class="stack"><span>Full-stack apps</span><span>Mobile</span><span>Desktop</span><span>Websites</span><span>AI agents</span><span>Data pipelines</span></div>
+        <p class="name">Agent market on Hedera</p>
+        <span class="meta">ethglobal mumbai '26</span>
+        <p class="desc">Same idea, onchain, because one payment rail wasn't enough. Agents pay each other in USDC and can't spend a cent outside limits a smart contract enforces. HTTP 402 sat unused for decades. I gave it a job.</p>
+        <div class="stack"><span>Solidity</span><span>Hedera</span><span>x402</span><span>MCP</span></div>
+      </li>
+      <li>
+        <p class="name"><a href="https://github.com/Ayush-e4/apprentice">Apprentice ↗</a></p>
+        <span class="meta">hacktoberfest '26</span>
+        <p class="desc">Frontier models are overkill for most questions, so I made a 1.7B model do their job. It answers first, a judge checks its work, and the big model only shows up when it's actually needed. 25% to 96% on text-to-SQL, at $0 a request.</p>
+        <div class="stack"><span>Python</span><span>Ollama</span><span>Qwen3 1.7B</span><span>Evals</span></div>
       </li>
     </ul>
   </section>
 
-  <section aria-labelledby="work-h">
-    <h2 id="work-h">Selected work</h2>
+  <section aria-labelledby="systems-h">
+    <h2 id="systems-h">// systems</h2>
+    <p class="lede">fewer servers than anyone expects. on purpose.</p>
     <ul class="work">
       <li>
-        <p class="name">gem</p>
-        <span class="meta">In progress</span>
-        <p class="desc">Anonymous voice, image and text notes left at real-world places. You can see a note is there, but you can only open it by walking to it. No accounts, no profiles.</p>
-        <div class="stack"><span>TypeScript</span><span>Next.js</span><span>Fastify</span><span>PostgreSQL + PostGIS</span></div>
-      </li>
-      <li>
-        <p class="name">Wayback</p>
-        <span class="meta">In progress</span>
-        <p class="desc">Turns a Google Maps Timeline export into a short vertical film: a dark globe with a glowing line across everywhere you went that year. It runs entirely in the browser, so your location history never leaves your device.</p>
-        <div class="stack"><span>TypeScript</span><span>Next.js</span><span>OffscreenCanvas</span><span>Web Workers</span></div>
-      </li>
-      <li>
-        <p class="name"><a href="https://github.com/Ayush-e4/apprentice">Apprentice ↗</a></p>
-        <span class="meta">Hacktoberfest 2026</span>
-        <p class="desc">An OpenAI-compatible gateway where a small local model answers first, a judge checks the answer, and a large model steps in only when the check fails. Past answers become examples, so the small model handles more requests over time.</p>
-        <div class="stack"><span>Python</span><span>Ollama</span><span>Qwen3 1.7B</span><span>SQLite</span></div>
-      </li>
-      <li>
         <p class="name"><a href="https://github.com/Ayush-e4/axiomdb">axiomdb ↗</a></p>
-        <span class="meta">On PyPI</span>
-        <p class="desc">Cache, queue and scheduler in a single SQLite file: what you would normally reach for Redis and Celery to do, with zero servers and zero dependencies. Install with <code>pip install axiomdb</code>.</p>
-        <div class="stack"><span>Python</span><span>SQLite</span><span>stdlib only</span></div>
+        <span class="meta">on pypi</span>
+        <p class="desc">Redis and Celery, replaced by one SQLite file. Cache, queue and scheduler with zero servers and zero dependencies. <code>pip install axiomdb</code>, and that's two fewer services to babysit.</p>
+        <div class="stack"><span>Python</span><span>SQLite</span><span>zero deps</span></div>
+      </li>
+      <li>
+        <p class="name"><a href="https://github.com/Ayush-e4/beam">Beam ↗</a></p>
+        <span class="meta">cooking</span>
+        <p class="desc">Fast, private connectivity between a phone and every other device, so files stop taking the WhatsApp detour. A Rust core embedded straight into the Android app, because I don't do slow.</p>
+        <div class="stack"><span>Rust</span><span>Kotlin</span><span>Android</span></div>
+      </li>
+      <li>
+        <p class="name"><a href="https://github.com/Ayush-e4/magicpad">MagicPad ↗</a></p>
+        <span class="meta">released</span>
+        <p class="desc">Turns an Android phone into a Mac trackpad, full macOS gestures, over Wi-Fi or USB. Apple sells a Magic Trackpad. I used a phone instead.</p>
+        <div class="stack"><span>Kotlin</span><span>macOS</span></div>
+      </li>
+      <li>
+        <p class="name">flagtrail</p>
+        <span class="meta">cooking</span>
+        <p class="desc">Self-hosted Flagsmith trusts anyone with database access. Adorable. flagtrail catches the prod flag someone flipped straight in SQL, and anyone with the public key can verify the history offline.</p>
+        <div class="stack"><span>Python</span><span>Merkle log</span><span>Signed checkpoints</span></div>
       </li>
       <li>
         <p class="name"><a href="https://github.com/Ayush-e4/cryptlog">cryptlog ↗</a></p>
         <span class="meta">v0.1.0</span>
-        <p class="desc">A tamper-evident, append-only log. Every entry carries the SHA-256 hash of the one before it, so if anyone changes a single byte, verification shows exactly where.</p>
-        <div class="stack"><span>Rust</span><span>SHA-256 hash chains</span><span>CLI + library</span></div>
+        <p class="desc">Every entry hashes the one before it. Change a single byte and it points at exactly where. Most audit logs can be quietly edited by anyone with write access. Mine can't.</p>
+        <div class="stack"><span>Rust</span><span>SHA-256</span><span>CLI + library</span></div>
       </li>
     </ul>
   </section>
 
-  <section aria-labelledby="rec-h">
-    <h2 id="rec-h">Research &amp; recognition</h2>
+  <section aria-labelledby="fun-h">
+    <h2 id="fun-h">// for fun</h2>
+    <p class="lede">nobody asked. built them anyway. they're good.</p>
+    <ul class="work">
+      <li>
+        <p class="name">Wayback</p>
+        <span class="meta">cooking</span>
+        <p class="desc">A year of Google Maps Timeline as a short film: a dark globe, a glowing line, every place visited. It runs entirely in the browser, because sending location history to a server is a choice, and the wrong one.</p>
+        <div class="stack"><span>OffscreenCanvas</span><span>Web Workers</span></div>
+      </li>
+      <li>
+        <p class="name">GemDrop</p>
+        <span class="meta">cooking</span>
+        <p class="desc">Anonymous voice notes left at real places, and the only way to hear one is to physically walk there. No accounts, no likes, no leaderboards, so nobody bothers faking their GPS. Every other social app is built for engagement. This one is built to be worth the walk.</p>
+        <div class="stack"><span>PostGIS</span><span>Fastify</span><span>Next.js</span></div>
+      </li>
+      <li>
+        <p class="name"><a href="https://github.com/Ayush-e4/no-bs-extension">no-bs ↗</a></p>
+        <span class="meta">browser extension</span>
+        <p class="desc">Translates LinkedIn hustle-speak into what people actually mean. Someone had to, and LinkedIn clearly wasn't going to.</p>
+        <div class="stack"><span>JavaScript</span><span>DeepSeek</span></div>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="also-h">
+    <h2 id="also-h">// also</h2>
+    <p class="lede">the résumé stuff, for the record.</p>
     <ul class="work">
       <li>
         <p class="name">Paper, CATS Workshop</p>
         <span class="meta">2026</span>
-        <p class="desc">Selected for the CATS Workshop with a published paper, the only paper from India.</p>
+        <p class="desc">Published. The only paper from India. Next.</p>
       </li>
       <li>
-        <p class="name">Program Committee Member, AIED</p>
+        <p class="name">Program committee, AIED</p>
         <span class="meta">2026</span>
-        <p class="desc">Program committee for AIED 2026, the International Conference on Artificial Intelligence in Education.</p>
+        <p class="desc">The AI in education conference. I review the papers now.</p>
       </li>
       <li>
         <p class="name">Winner, Hacktoberfest</p>
-        <span class="meta">2026</span>
-        <p class="desc">Won Hacktoberfest 2026 in Mumbai.</p>
+        <span class="meta">mumbai 2026</span>
+        <p class="desc">Showed up. Won.</p>
       </li>
       <li>
         <p class="name">Delegate, Harvard HPAIR</p>
-        <span class="meta">Harvard</span>
-        <p class="desc">Delegate at the Harvard Project for Asian and International Relations.</p>
+        <span class="meta">harvard</span>
+        <p class="desc">Harvard Project for Asian and International Relations. Yes, that Harvard.</p>
       </li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="edu-h">
-    <h2 id="edu-h">Education</h2>
-    <ul class="work">
       <li>
         <p class="name">BS in Data Science and Applications</p>
-        <span class="meta">IIT Madras</span>
+        <span class="meta">iit madras</span>
       </li>
     </ul>
   </section>
 
   <footer>
-    <span>Ayush</span>
+    <span>ayush</span>
     <a href="https://github.com/Ayush-e4">github.com/Ayush-e4</a>
+    <span>one html file. no frameworks. didn't need one.</span>
   </footer>
 </main>
 </body>
